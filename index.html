@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Image Cost Calculator: Price per Image on Every Platform (2026)</title>
+<meta name="description" content="Free AI image cost calculator. Compare what a Nano Banana 2.1, GPT Image 2.5, Seedream 5.5, Flux 3 or Ideogram 4.5 image costs on Higgsfield, Runway, Figma Weave, OpenArt, Krea and ImagineArt.">
+<link rel="canonical" href="https://notkamranarshad-ship-it.github.io/ai-image-cost-calculator/">
+<meta property="og:title" content="AI Image Cost Calculator: Price per Image on Every Platform">
+<meta property="og:description" content="What one AI image really costs on six creative platforms, from real in-app tests. Data from The Spinoza Journal's AI Price Index.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://notkamranarshad-ship-it.github.io/ai-image-cost-calculator/">
+<meta name="robots" content="index,follow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"WebApplication","name":"AI Image Cost Calculator","url":"https://notkamranarshad-ship-it.github.io/ai-image-cost-calculator/","applicationCategory":"DesignApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Compare the cost of one AI image across Higgsfield, Runway, Figma Weave, OpenArt, Krea and ImagineArt for Nano Banana 2.1, GPT Image 2.5, Seedream 5.5, Flux 3 and Ideogram 4.5.","publisher":{"@type":"Organization","name":"The Spinoza Journal","url":"https://thespinozajournal.com/"},"isBasedOn":"https://thespinozajournal.com/ai-price-index","dateModified":"2026-12-05"},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"What is the cheapest platform for AI images?","acceptedAnswer":{"@type":"Answer","text":"It depends on the model. On monthly plans in our tests, Runway was cheapest for Nano Banana 2.1 and Seedream 5.5, Figma Weave for GPT Image 2.5 and Ideogram 4.5, and Higgsfield for Flux 3. Higgsfield's paid plans also include unlimited generations on some image models on its website."}},
+{"@type":"Question","name":"How are these AI image prices calculated?","acceptedAnswer":{"@type":"Answer","text":"We generated each image on each platform and recorded the credits it charged, then multiplied by the price per credit of that platform's default plan. Yearly billing uses the yearly price where a platform sells one."}}]}
+]}
+</script>
+<style>
+:root{--bg:#0a0a0a;--panel:#111;--panel2:#161616;--line:#232323;--text:#f4f4f4;--muted:rgba(255,255,255,.64);--faint:rgba(255,255,255,.42);--lime:#d2ff3a;--limeInk:#0a0a0a}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 "Inter Tight",system-ui,-apple-system,Segoe UI,sans-serif}
+a{color:var(--lime);text-underline-offset:3px}
+.wrap{max-width:1000px;margin:0 auto;padding:28px 16px 64px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:36px}
+.brand{font-weight:600;letter-spacing:.02em;color:var(--text);text-decoration:none}
+.brand span{color:var(--lime)}
+.tag{font:500 12px/1 "JetBrains Mono",monospace;color:var(--faint);text-transform:uppercase;letter-spacing:.08em}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.08;margin:0 0 14px;text-wrap:balance;letter-spacing:-.02em}
+.lede{color:var(--muted);max-width:66ch;margin:0 0 26px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px}
+.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px}
+label{display:block;font:500 12px/1 "JetBrains Mono",monospace;text-transform:uppercase;letter-spacing:.08em;color:var(--faint);margin-bottom:8px}
+select,input[type=number]{width:100%;background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:11px 12px;font:inherit}
+select:focus,input:focus{outline:2px solid var(--lime);outline-offset:1px}
+.results{margin-top:18px;overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;min-width:620px}
+th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:500 12px "JetBrains Mono",monospace;text-transform:uppercase;letter-spacing:.06em;color:var(--faint)}
+td.num{font-family:"JetBrains Mono",monospace;white-space:nowrap}
+td small{display:block;color:var(--faint);font-size:12.5px}
+tr.best td{color:var(--lime)}
+.pill{display:inline-block;font:500 11px "JetBrains Mono",monospace;padding:3px 7px;border-radius:999px;background:var(--lime);color:var(--limeInk);margin-left:8px;vertical-align:middle}
+.note{font-size:14px;color:var(--muted);margin:12px 0 0}
+h2{font-size:22px;margin:42px 0 10px;letter-spacing:-.01em}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:14px}
+.card h3{margin:0 0 6px;font-size:17px}
+.card p{margin:0;color:var(--muted);font-size:15px}
+ul{color:var(--muted);padding-left:20px}
+details{border-bottom:1px solid var(--line);padding:14px 0}
+summary{cursor:pointer;font-weight:600}
+details p{color:var(--muted);margin:10px 0 0}
+footer{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);color:var(--faint);font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="brand" href="https://thespinozajournal.com/">The Spinoza Journal <span>·</span> Tools</a>
+    <span class="tag">Prices checked Dec 5, 2026</span>
+  </header>
+
+  <h1>AI image cost calculator</h1>
+  <p class="lede">See what one AI image really costs on Higgsfield, Runway, Figma Weave, OpenArt, Krea and ImagineArt, and what a month of images adds up to. Every price comes from images we generated ourselves for the <a href="https://thespinozajournal.com/ai-price-index">AI Price Index</a>.</p>
+
+  <section class="panel" aria-label="Calculator">
+    <div class="controls">
+      <div><label for="model">Image model</label><select id="model"></select></div>
+      <div><label for="res">Resolution or quality</label><select id="res"></select></div>
+      <div><label for="imgs">Images a month</label><input id="imgs" type="number" min="1" max="1000000" value="200"></div>
+      <div><label for="bill">Billing</label><select id="bill"><option value="monthly">Monthly plan</option><option value="yearly">Yearly plan</option></select></div>
+    </div>
+    <div class="results">
+      <table>
+        <thead><tr><th>Platform</th><th>Plan · credits</th><th>Per image</th><th>Per month</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+    <p class="note" id="note"></p>
+    <p class="note" id="deep"></p>
+  </section>
+
+  <h2>How the prices are calculated</h2>
+  <ul>
+    <li>We generated each image on each platform and recorded the credits it charged, then multiplied by the price per credit of that platform's default plan.</li>
+    <li>Yearly billing uses the yearly price where a platform sells one (Higgsfield, Runway). Other platforms show their monthly price.</li>
+    <li>Credit prices assume you use every credit in the plan. Unused subscription credits usually expire each month.</li>
+    <li>Higgsfield's paid plans include unlimited generations on some image models on its website, often an earlier version of a model listed here, so check which version you need.</li>
+  </ul>
+
+  <h2>AI image cost questions</h2>
+  <details><summary>What is the cheapest platform for AI images?</summary><p>It depends on the model. On monthly plans in our tests, Runway was cheapest for Nano Banana 2.1 and Seedream 5.5, Figma Weave for GPT Image 2.5 and Ideogram 4.5, and Higgsfield for Flux 3. See how they rank on quality too in our <a href="https://thespinozajournal.com/blogs/best-ai-image-generator">best AI image generator</a> guide.</p></details>
+  <details><summary>Why does the same model cost more on some platforms?</summary><p>Each platform sets its own credit price and its own markup on the model. The same Nano Banana 2.1 image can cost several times more on one app than another, which is why we price every model on every platform we can.</p></details>
+  <details><summary>Is Higgsfield worth it just for images?</summary><p>If you make images every day, the unlimited image models on its paid plans make it hard to beat, as long as the included model versions suit your work. If you mostly need video, read our <a href="https://thespinozajournal.com/tools/higgsfield">Higgsfield AI review</a>, or compare ten other platforms in our <a href="https://thespinozajournal.com/blogs/higgsfield-alternatives">Higgsfield alternatives</a> guide.</p></details>
+
+  <h2>Go deeper</h2>
+  <div class="grid2">
+    <div class="panel card"><h3><a href="https://thespinozajournal.com/blogs/best-ai-image-generator">Best AI image generators</a></h3><p>Every major AI image generator tested and scored on quality, control and price.</p></div>
+    <div class="panel card"><h3><a href="https://thespinozajournal.com/blogs/higgsfield-alternatives">Higgsfield alternatives</a></h3><p>Ten creative platforms ranked on price, models and output.</p></div>
+    <div class="panel card"><h3><a href="https://ai-video-price-calculator.vercel.app/">AI video cost calculator</a></h3><p>The same comparison for AI video: Seedance 2.5, Kling 4.0 and more, on platforms and APIs.</p></div>
+    <div class="panel card"><h3><a href="https://thespinozajournal.com/blogs">All reviews and guides</a></h3><p>Independent reviews of AI image, video, audio and note-taking tools from The Spinoza Journal.</p></div>
+  </div>
+
+  <footer>Built by <a href="https://thespinozajournal.com/">The Spinoza Journal</a>, independent reviews of AI products. Free to use and share with credit. Data updates when platforms change their prices.</footer>
+</div>
+<script id="platform-data">
+// Generated from The Spinoza Journal AI Price Index, 2026-12-05. Credits per image.
+window.PLATFORM_DATA = {
+ "models": {
+  "Nano Banana 2.1": {
+   "slug": "nano-banana-2-1",
+   "res": {
+    "1K": {
+     "Figma Weave": 7,
+     "OpenArt": 25,
+     "ImagineArt": 27,
+     "Runway": 4,
+     "Higgsfield": 1.5
+    },
+    "2K": {
+     "Figma Weave": 10,
+     "OpenArt": 35,
+     "ImagineArt": 40,
+     "Runway": 6,
+     "Higgsfield": 2
+    },
+    "4K": {
+     "Figma Weave": 13,
+     "OpenArt": 73,
+     "ImagineArt": 54,
+     "Runway": 12,
+     "Higgsfield": 3
+    }
+   }
+  },
+  "GPT Image 2.5": {
+   "slug": "gpt-image-2-5",
+   "res": {
+    "Low": {
+     "Figma Weave": 1,
+     "OpenArt": 5,
+     "Higgsfield": 1
+    },
+    "High": {
+     "Figma Weave": 8,
+     "OpenArt": 30,
+     "Higgsfield": 3
+    },
+    "Medium": {
+     "OpenArt": 10,
+     "Higgsfield": 1.5,
+     "Figma Weave": 2
+    }
+   }
+  },
+  "Seedream 5.5": {
+   "slug": "seedream-5-5",
+   "res": {
+    "1K": {
+     "OpenArt": 12,
+     "ImagineArt": 20,
+     "Runway": 2,
+     "Krea": 67
+    },
+    "2K": {
+     "OpenArt": 32,
+     "ImagineArt": 40,
+     "Runway": 4,
+     "Krea": 67,
+     "Higgsfield": 3.5
+    }
+   }
+  },
+  "Flux 3": {
+   "slug": "flux-3",
+   "res": {
+    "1K": {
+     "Figma Weave": 4,
+     "Runway": 7,
+     "Krea": 36,
+     "Higgsfield": 2
+    },
+    "2K": {
+     "Figma Weave": 15,
+     "Runway": 14,
+     "Krea": 75,
+     "Higgsfield": 3
+    },
+    "4K": {
+     "Figma Weave": 33,
+     "Runway": 81,
+     "Krea": 450,
+     "Higgsfield": 19
+    }
+   }
+  },
+  "Ideogram 4.5": {
+   "slug": "ideogram-4-5",
+   "res": {
+    "Low": {
+     "Figma Weave": 3,
+     "Higgsfield": 1
+    },
+    "Medium": {
+     "Figma Weave": 5,
+     "Krea": 45,
+     "Higgsfield": 2
+    },
+    "High": {
+     "Figma Weave": 18,
+     "Krea": 163,
+     "Higgsfield": 6.25
+    }
+   }
+  }
+ },
+ "platforms": {
+  "Freepik": {
+   "tool": null,
+   "plan": "[Plan]",
+   "monthly": 12,
+   "yearly": null,
+   "credits": 7000,
+   "perCredit": null
+  },
+  "Leonardo": {
+   "tool": null,
+   "plan": "[Plan]",
+   "monthly": 12,
+   "yearly": null,
+   "credits": 8500,
+   "perCredit": null
+  },
+  "OpenArt": {
+   "tool": "openart",
+   "plan": "Starter",
+   "monthly": 14,
+   "yearly": null,
+   "credits": 4000,
+   "perCredit": null
+  },
+  "Kling AI": {
+   "tool": "kling-ai",
+   "plan": "Pro",
+   "monthly": 32.56,
+   "yearly": null,
+   "credits": 3000,
+   "perCredit": null
+  },
+  "Runway": {
+   "tool": "runway",
+   "plan": "Pro",
+   "monthly": 35,
+   "yearly": 28,
+   "credits": 2250,
+   "perCredit": null
+  },
+  "Dreamina": {
+   "tool": null,
+   "plan": "Standard",
+   "monthly": 36,
+   "yearly": null,
+   "credits": 3885,
+   "perCredit": null
+  },
+  "ImagineArt": {
+   "tool": "imagineart",
+   "plan": "Ultimate",
+   "monthly": 55,
+   "yearly": null,
+   "credits": 16000,
+   "perCredit": null
+  },
+  "Krea": {
+   "tool": null,
+   "plan": "Pro",
+   "monthly": 42,
+   "yearly": null,
+   "credits": 20000,
+   "perCredit": null
+  },
+  "Figma Weave": {
+   "tool": "figma-weave",
+   "plan": "$45 plan",
+   "monthly": 45,
+   "yearly": null,
+   "credits": 4000,
+   "perCredit": null
+  },
+  "Higgsfield": {
+   "tool": "higgsfield",
+   "plan": "Plus",
+   "monthly": 59,
+   "yearly": 30,
+   "credits": 1200,
+   "perCredit": null
+  }
+ }
+};
+</script>
+<script>
+const SITE = "https://thespinozajournal.com";
+const PD = window.PLATFORM_DATA;
+const $ = (id) => document.getElementById(id);
+const usd = (n) => n >= 100 ? "$" + n.toLocaleString("en-US", { maximumFractionDigits: 0 }) : n < 0.1 ? "$" + n.toFixed(3) : "$" + n.toFixed(2);
+const order = ["Low","Medium","High","1K","2K","4K"];
+Object.keys(PD.models).forEach((m) => $("model").add(new Option(m, m)));
+function fillRes() {
+  const keep = $("res").value, list = Object.keys(PD.models[$("model").value].res).sort((a, b) => order.indexOf(a) - order.indexOf(b));
+  $("res").innerHTML = ""; list.forEach((r) => $("res").add(new Option(r, r)));
+  $("res").value = list.includes(keep) ? keep : (list.includes("2K") ? "2K" : list.includes("Medium") ? "Medium" : list[0]);
+}
+function render() {
+  const m = $("model").value, r = $("res").value, n = Math.max(1, +$("imgs").value || 1), billing = $("bill").value;
+  const rows = Object.entries(PD.models[m].res[r] || {}).map(([plat, c]) => {
+    const pl = PD.platforms[plat]; if (!pl) return null;
+    const yearly = billing === "yearly" && pl.yearly != null, price = yearly ? pl.yearly : pl.monthly;
+    const per = pl.perCredit || price / pl.credits, img = per * c;
+    const name = pl.tool ? `<a href="${SITE}/tools/${pl.tool}">${plat}</a>` : plat;
+    return { name, sub: `${pl.plan}, $${price}/mo${yearly ? " billed yearly" : ""} · ${c} credits`, img, month: img * n };
+  }).filter(Boolean).sort((a, b) => a.img - b.img);
+  $("rows").innerHTML = rows.length ? rows.map((x, i) => `<tr class="${i === 0 && rows.length > 1 ? "best" : ""}"><td>${x.name}${i === 0 && rows.length > 1 ? '<span class="pill">Cheapest</span>' : ""}</td><td><small>${x.sub}</small></td><td class="num">${usd(x.img)}</td><td class="num">${usd(x.month)}</td></tr>`).join("") : `<tr><td colspan="4">No prices for this setting yet.</td></tr>`;
+  $("note").textContent = `${m}, ${r}, ${n} images a month, ${billing === "yearly" ? "yearly billing where available" : "monthly billing"}.`;
+  $("deep").innerHTML = `Full breakdown: <a href="${SITE}/ai-price-index/${PD.models[m].slug}">${m} price comparison</a> in the AI Price Index.`;
+}
+$("model").addEventListener("change", () => { fillRes(); render(); });
+["res","imgs","bill"].forEach((id) => $(id).addEventListener("input", render));
+fillRes(); render();
+</script>
+</body>
+</html>

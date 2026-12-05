@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://notkamranarshad-ship-it.github.io/ai-image-cost-calculator/sitemap.xml
